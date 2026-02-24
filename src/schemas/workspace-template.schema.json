@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "workspace-template.schema.json",
+  "title": "FMEA Workspace Template",
+  "description": "Schema for FMEA workspace templates used in fmeageneric-frontend",
+  "type": "object",
+  "required": ["id", "name", "type", "version", "description", "columns", "rows"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the template"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name of the template"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["process-fmea", "design-fmea", "system-fmea", "software-fmea"],
+      "description": "Type of FMEA analysis"
+    },
+    "version": {
+      "type": "string",
+      "description": "Template version (semver)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of the template"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "standard": {
+          "type": "string",
+          "description": "Industry standard this template conforms to (e.g. AIAG-VDA, IEC 60812)"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "ratingScales": {
+      "type": "object",
+      "description": "Definitions of the S/O/D rating scales",
+      "properties": {
+        "severity": {
+          "$ref": "#/definitions/ratingScale"
+        },
+        "occurrence": {
+          "$ref": "#/definitions/ratingScale"
+        },
+        "detection": {
+          "$ref": "#/definitions/ratingScale"
+        }
+      }
+    },
+    "columns": {
+      "type": "array",
+      "description": "Column definitions for the FMEA worksheet",
+      "items": { "$ref": "#/definitions/column" },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "description": "Pre-filled example rows (optional)",
+      "items": { "$ref": "#/definitions/row" }
+    }
+  },
+  "definitions": {
+    "ratingScale": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["value", "label", "description"],
+        "properties": {
+          "value": { "type": "integer", "minimum": 1, "maximum": 10 },
+          "label": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "column": {
+      "type": "object",
+      "required": ["id", "label", "type"],
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["text", "number", "rating", "computed", "select"]
+        },
+        "required": { "type": "boolean" },
+        "defaultValue": {},
+        "computedFrom": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "options": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "id": "software-fmea-iec60812",
+  "name": "Software-FMEA (IEC 60812)",
+  "type": "software-fmea",
+  "version": "1.0.0",
+  "description": "Software-FMEA-Vorlage nach IEC 60812:2018. Geeignet für die Analyse von Softwaremodulen, -funktionen und -schnittstellen.",
+  "metadata": {
+    "standard": "IEC 60812:2018",
+    "revision": "2024-01",
+    "author": "fmeageneric-frontend",
+    "tags": ["software", "embedded", "IEC60812", "safety"]
+  },
+  "ratingScales": {
+    "severity": [
+      { "value": 10, "label": "Katastrophal", "description": "Verlust von Menschenleben oder schwere Verletzungen. System vollständig ausgefallen." },
+      { "value": 9, "label": "Kritisch", "description": "Schwere Systemausfälle mit Personenschaden möglich." },
+      { "value": 8, "label": "Sehr hoch", "description": "System nicht mehr betriebsbereit, wichtige Funktion verloren." },
+      { "value": 7, "label": "Hoch", "description": "Eingeschränkte Systemfunktion, manuelle Eingriffe erforderlich." },
+      { "value": 6, "label": "Mittel", "description": "Teilausfall, System bedingt nutzbar." },
+      { "value": 5, "label": "Mäßig", "description": "Einschränkung von Komfortfunktionen, Benutzererfahrung beeinträchtigt." },
+      { "value": 4, "label": "Gering", "description": "Kleinere Funktionsstörung, Workaround vorhanden." },
+      { "value": 3, "label": "Sehr gering", "description": "Geringfügige UI/UX-Beeinträchtigung." },
+      { "value": 2, "label": "Unwesentlich", "description": "Kaum merkliche Auswirkung." },
+      { "value": 1, "label": "Keine", "description": "Keine Auswirkung auf Systemverhalten." }
+    ],
+    "occurrence": [
+      { "value": 10, "label": "Sehr hoch", "description": "Fehler tritt bei jeder oder nahezu jeder Ausführung auf." },
+      { "value": 9, "label": "Hoch", "description": "Fehler tritt bei ca. 1 von 3 Ausführungen auf." },
+      { "value": 8, "label": "Hoch", "description": "Fehler tritt bei ca. 1 von 8 Ausführungen auf." },
+      { "value": 7, "label": "Mittel-Hoch", "description": "Fehler tritt bei ca. 1 von 20 Ausführungen auf." },
+      { "value": 6, "label": "Mittel", "description": "Fehler gelegentlich bekannt aus ähnlichen Modulen." },
+      { "value": 5, "label": "Mittel", "description": "Fehler vereinzelt aus ähnlichen Implementierungen bekannt." },
+      { "value": 4, "label": "Mittel-Niedrig", "description": "Gelegentlicher Fehler durch Randbedingungen." },
+      { "value": 3, "label": "Gering", "description": "Seltener Fehler nur unter Extrembedingungen." },
+      { "value": 2, "label": "Sehr gering", "description": "Fehler kaum aufgetreten in ähnlichen Systemen." },
+      { "value": 1, "label": "Unwahrscheinlich", "description": "Fehler in vergleichbaren Systemen nie aufgetreten." }
+    ],
+    "detection": [
+      { "value": 10, "label": "Unmöglich", "description": "Keine Testmethode verfügbar." },
+      { "value": 9, "label": "Sehr gering", "description": "Nur manuelle Code-Review." },
+      { "value": 8, "label": "Gering", "description": "Statische Analyse, keine automatisierten Tests." },
+      { "value": 7, "label": "Gering", "description": "Manuelle Funktionstests, unvollständige Abdeckung." },
+      { "value": 6, "label": "Mittel", "description": "Unit-Tests mit < 50% Codeabdeckung." },
+      { "value": 5, "label": "Mittel", "description": "Unit-Tests mit 50-80% Codeabdeckung." },
+      { "value": 4, "label": "Mittel-Hoch", "description": "Unit-Tests + Integrationstests, > 80% Codeabdeckung." },
+      { "value": 3, "label": "Hoch", "description": "Automatisierte Tests + CI/CD-Pipeline mit > 90% Abdeckung." },
+      { "value": 2, "label": "Sehr hoch", "description": "Formale Verifikation oder Model-Checking." },
+      { "value": 1, "label": "Fast sicher", "description": "Vollständige formale Verifikation + automatische Laufzeitprüfung." }
+    ]
+  },
+  "columns": [
+    {
+      "id": "softwareElement",
+      "label": "Softwarekomponente / Modul",
+      "type": "text",
+      "required": true,
+      "defaultValue": ""
+    },
+    {
+      "id": "function",
+      "label": "Funktion / Anforderung",
+      "type": "text",
+      "required": true,
+      "defaultValue": ""
+    },
+    {
+      "id": "failureMode",
+      "label": "Fehlerart (Failure Mode)",
+      "type": "text",
+      "required": true,
+      "defaultValue": ""
+    },
+    {
+      "id": "failureEffect",
+      "label": "Fehlerfolge auf Systemebene",
+      "type": "text",
+      "required": true,
+      "defaultValue": ""
+    },
+    {
+      "id": "severity",
+      "label": "Bedeutung (S)",
+      "type": "rating",
+      "required": true,
+      "defaultValue": 5
+    },
+    {
+      "id": "failureCause",
+      "label": "Fehlerursache (Root Cause)",
+      "type": "text",
+      "required": true,
+      "defaultValue": ""
+    },
+    {
+      "id": "currentPreventionControls",
+      "label": "Präventive Maßnahmen (Design/Code)",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "occurrence",
+      "label": "Auftreten (O)",
+      "type": "rating",
+      "required": true,
+      "defaultValue": 5
+    },
+    {
+      "id": "currentDetectionControls",
+      "label": "Test-/Entdeckungsmaßnahmen",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "detection",
+      "label": "Entdeckung (D)",
+      "type": "rating",
+      "required": true,
+      "defaultValue": 5
+    },
+    {
+      "id": "rpn",
+      "label": "RPZ (S × O × D)",
+      "type": "computed",
+      "required": false,
+      "computedFrom": ["severity", "occurrence", "detection"]
+    },
+    {
+      "id": "safetyIntegrityLevel",
+      "label": "SIL / ASIL",
+      "type": "select",
+      "required": false,
+      "defaultValue": "",
+      "options": ["", "QM", "ASIL A", "ASIL B", "ASIL C", "ASIL D", "SIL 1", "SIL 2", "SIL 3", "SIL 4"]
+    },
+    {
+      "id": "responsiblePerson",
+      "label": "Verantwortliche Person",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "targetCompletionDate",
+      "label": "Zieltermin",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "actions",
+      "label": "Empfohlene Maßnahmen",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "actionsTaken",
+      "label": "Ergriffene Maßnahmen",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "severityAfter",
+      "label": "Bedeutung nach Maßnahme (S*)",
+      "type": "rating",
+      "required": false,
+      "defaultValue": null
+    },
+    {
+      "id": "occurrenceAfter",
+      "label": "Auftreten nach Maßnahme (O*)",
+      "type": "rating",
+      "required": false,
+      "defaultValue": null
+    },
+    {
+      "id": "detectionAfter",
+      "label": "Entdeckung nach Maßnahme (D*)",
+      "type": "rating",
+      "required": false,
+      "defaultValue": null
+    },
+    {
+      "id": "rpnAfter",
+      "label": "RPZ nach Maßnahme (S* × O* × D*)",
+      "type": "computed",
+      "required": false,
+      "computedFrom": ["severityAfter", "occurrenceAfter", "detectionAfter"]
+    }
+  ],
+  "rows": [
+    {
+      "softwareElement": "Beispiel: Authentifizierungsmodul",
+      "function": "Benutzer sicher anmelden",
+      "failureMode": "Passwort wird im Klartext gespeichert",
+      "failureEffect": "Datenleck, Kompromittierung aller Benutzerkonten",
+      "severity": 9,
+      "failureCause": "Fehlende Passwort-Hashing-Implementierung",
+      "currentPreventionControls": "Code-Review-Prozess",
+      "occurrence": 3,
+      "currentDetectionControls": "Statische Code-Analyse (SAST), Penetration-Testing",
+      "detection": 3,
+      "rpn": null,
+      "safetyIntegrityLevel": "",
+      "responsiblePerson": "",
+      "targetCompletionDate": "",
+      "actions": "bcrypt-Hashing implementieren",
+      "actionsTaken": "",
+      "severityAfter": null,
+      "occurrenceAfter": null,
+      "detectionAfter": null,
+      "rpnAfter": null
+    }
+  ]
+}

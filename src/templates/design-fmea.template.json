@@ -1,0 +1,209 @@
+{
+  "id": "design-fmea-aiag-vda",
+  "name": "Design-FMEA (AIAG-VDA)",
+  "type": "design-fmea",
+  "version": "1.0.0",
+  "description": "Design-FMEA-Vorlage nach AIAG-VDA-Standard (2019). Geeignet für die Analyse von Produktdesigns und Konstruktionsmerkmalen in der Automobilindustrie.",
+  "metadata": {
+    "standard": "AIAG-VDA FMEA Handbook 1st Edition 2019",
+    "revision": "2024-01",
+    "author": "fmeageneric-frontend",
+    "tags": ["automotive", "design", "AIAG", "VDA", "product"]
+  },
+  "ratingScales": {
+    "severity": [
+      { "value": 10, "label": "Gefährlich (ohne Warnung)", "description": "Potentielles Versagen betrifft sicheren Fahrzeugbetrieb und/oder andere Fahrzeuge und Personen auf dem Weg - ohne Vorwarnung." },
+      { "value": 9, "label": "Gefährlich (mit Warnung)", "description": "Potentielles Versagen betrifft sicheren Fahrzeugbetrieb und/oder andere Fahrzeuge und Personen auf dem Weg - mit Vorwarnung." },
+      { "value": 8, "label": "Sehr hoch", "description": "Fahrzeug/System nicht betriebsfähig, primäre Funktion verloren." },
+      { "value": 7, "label": "Hoch", "description": "Fahrzeug/System betriebsfähig, aber reduzierte Leistungsfähigkeit. Kunde sehr unzufrieden." },
+      { "value": 6, "label": "Mittel", "description": "Fahrzeug/System betriebsfähig, Komfortfunktionen eingeschränkt. Kunde unzufrieden." },
+      { "value": 5, "label": "Mäßig", "description": "Fahrzeug/System betriebsfähig, Komfortfunktionen mäßig beeinträchtigt." },
+      { "value": 4, "label": "Gering", "description": "Geringe Beeinträchtigung von Ausstattung, Finish oder Geräuschentwicklung - von Kunden wahrgenommen." },
+      { "value": 3, "label": "Sehr gering", "description": "Geringe Beeinträchtigung von Ausstattung, Finish oder Geräuschentwicklung - von durchschnittlichen Kunden wahrgenommen." },
+      { "value": 2, "label": "Unwesentlich", "description": "Geringe Beeinträchtigung von Ausstattung, Finish oder Geräuschentwicklung - von kritischen Kunden wahrgenommen." },
+      { "value": 1, "label": "Keine", "description": "Keine erkennbaren Auswirkungen." }
+    ],
+    "occurrence": [
+      { "value": 10, "label": "Sehr hoch (unvermeidlich)", "description": "Neues, nicht erprobtes Design oder Design erzeugt bekannte Fehler. > 1 in 2." },
+      { "value": 9, "label": "Sehr hoch", "description": "Versagen tritt regelmäßig auf. 1 in 3." },
+      { "value": 8, "label": "Hoch", "description": "Häufiges Versagen aus ähnlichem Design bekannt. 1 in 8." },
+      { "value": 7, "label": "Hoch", "description": "Gelegentliches Versagen aus ähnlichem Design bekannt. 1 in 20." },
+      { "value": 6, "label": "Mittel", "description": "Gelegentliches Versagen, seltenes Auftreten. 1 in 80." },
+      { "value": 5, "label": "Mittel", "description": "Vereinzeltes Versagen aus ähnlichem Design bekannt. 1 in 400." },
+      { "value": 4, "label": "Mittel-Niedrig", "description": "Vereinzeltes Versagen aus ähnlichem Design mit Modifikationen bekannt. 1 in 2.000." },
+      { "value": 3, "label": "Gering", "description": "Nur vereinzeltes Versagen. 1 in 15.000." },
+      { "value": 2, "label": "Sehr gering", "description": "Kein Versagen bei nahezu identischem Design erwartet. 1 in 150.000." },
+      { "value": 1, "label": "Unwahrscheinlich", "description": "Versagen bei identischem Design nie aufgetreten. < 1 in 1.500.000." }
+    ],
+    "detection": [
+      { "value": 10, "label": "Unmöglich", "description": "Keine Designprüfung verfügbar, kann nicht erkannt werden." },
+      { "value": 9, "label": "Sehr gering", "description": "Prüfung durch indirekte oder zufällige Prüfung kaum möglich." },
+      { "value": 8, "label": "Gering", "description": "Prüfung nur durch visuelle/manuelle Überprüfung." },
+      { "value": 7, "label": "Gering", "description": "Prüfung durch doppelte visuelle Überprüfung." },
+      { "value": 6, "label": "Mittel", "description": "Prüfung durch Designanalyse/Verifikationstests (z.B. DVP&R)." },
+      { "value": 5, "label": "Mittel", "description": "Prüfung durch ausgereifte Designanalyse/Verifikationstests." },
+      { "value": 4, "label": "Mittel-Hoch", "description": "Prüfung durch Produktdesignverifikation nach Entwurf." },
+      { "value": 3, "label": "Hoch", "description": "Prüfung durch Fehlernachweis mit Prototypen (vor Produktionsstart)." },
+      { "value": 2, "label": "Sehr hoch", "description": "Prüfung durch robuste Designanalyse mit erkannten zuverlässigen Methoden." },
+      { "value": 1, "label": "Fast sicher", "description": "Fehlerursache kann durch konstruktive Maßnahmen nicht auftreten (Fail-Safe)." }
+    ]
+  },
+  "columns": [
+    {
+      "id": "structuralElement",
+      "label": "Strukturelement / Funktion",
+      "type": "text",
+      "required": true,
+      "defaultValue": ""
+    },
+    {
+      "id": "functionalRequirement",
+      "label": "Funktionsanforderung",
+      "type": "text",
+      "required": true,
+      "defaultValue": ""
+    },
+    {
+      "id": "failureMode",
+      "label": "Fehlerart (Failure Mode)",
+      "type": "text",
+      "required": true,
+      "defaultValue": ""
+    },
+    {
+      "id": "failureEffect",
+      "label": "Fehlerfolge (Effect of Failure)",
+      "type": "text",
+      "required": true,
+      "defaultValue": ""
+    },
+    {
+      "id": "severity",
+      "label": "Bedeutung (S)",
+      "type": "rating",
+      "required": true,
+      "defaultValue": 5
+    },
+    {
+      "id": "failureCause",
+      "label": "Fehlerursache (Cause of Failure)",
+      "type": "text",
+      "required": true,
+      "defaultValue": ""
+    },
+    {
+      "id": "currentPreventionControls",
+      "label": "Aktuelle Vorbeugungsmaßnahmen (Design)",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "occurrence",
+      "label": "Auftreten (O)",
+      "type": "rating",
+      "required": true,
+      "defaultValue": 5
+    },
+    {
+      "id": "currentDetectionControls",
+      "label": "Aktuelle Entdeckungsmaßnahmen (Design)",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "detection",
+      "label": "Entdeckung (D)",
+      "type": "rating",
+      "required": true,
+      "defaultValue": 5
+    },
+    {
+      "id": "rpn",
+      "label": "RPZ (S × O × D)",
+      "type": "computed",
+      "required": false,
+      "computedFrom": ["severity", "occurrence", "detection"]
+    },
+    {
+      "id": "responsiblePerson",
+      "label": "Verantwortliche Person",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "targetCompletionDate",
+      "label": "Zieltermin",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "actions",
+      "label": "Empfohlene Maßnahmen",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "actionsTaken",
+      "label": "Ergriffene Maßnahmen",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "severityAfter",
+      "label": "Bedeutung nach Maßnahme (S*)",
+      "type": "rating",
+      "required": false,
+      "defaultValue": null
+    },
+    {
+      "id": "occurrenceAfter",
+      "label": "Auftreten nach Maßnahme (O*)",
+      "type": "rating",
+      "required": false,
+      "defaultValue": null
+    },
+    {
+      "id": "detectionAfter",
+      "label": "Entdeckung nach Maßnahme (D*)",
+      "type": "rating",
+      "required": false,
+      "defaultValue": null
+    },
+    {
+      "id": "rpnAfter",
+      "label": "RPZ nach Maßnahme (S* × O* × D*)",
+      "type": "computed",
+      "required": false,
+      "computedFrom": ["severityAfter", "occurrenceAfter", "detectionAfter"]
+    }
+  ],
+  "rows": [
+    {
+      "structuralElement": "Beispiel: Bremsscheibe",
+      "functionalRequirement": "Bremskraft aufnehmen und in Wärme umwandeln",
+      "failureMode": "Rissbildung in der Scheibe",
+      "failureEffect": "Versagen der Bremsanlage",
+      "severity": 10,
+      "failureCause": "Materialermüdung durch thermische Wechselbelastung",
+      "currentPreventionControls": "Material: EN-GJL-250, Wanddicke ≥ 10mm",
+      "occurrence": 2,
+      "currentDetectionControls": "FEM-Analyse, Dauerbremstest nach ECE R90",
+      "detection": 2,
+      "rpn": null,
+      "responsiblePerson": "",
+      "targetCompletionDate": "",
+      "actions": "",
+      "actionsTaken": "",
+      "severityAfter": null,
+      "occurrenceAfter": null,
+      "detectionAfter": null,
+      "rpnAfter": null
+    }
+  ]
+}

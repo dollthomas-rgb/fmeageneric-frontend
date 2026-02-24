@@ -1,0 +1,209 @@
+{
+  "id": "process-fmea-aiag-vda",
+  "name": "Prozess-FMEA (AIAG-VDA)",
+  "type": "process-fmea",
+  "version": "1.0.0",
+  "description": "Prozess-FMEA-Vorlage nach AIAG-VDA-Standard (2019). Geeignet für die Analyse von Fertigungs- und Montageprozessen in der Automobilindustrie.",
+  "metadata": {
+    "standard": "AIAG-VDA FMEA Handbook 1st Edition 2019",
+    "revision": "2024-01",
+    "author": "fmeageneric-frontend",
+    "tags": ["automotive", "process", "AIAG", "VDA", "manufacturing"]
+  },
+  "ratingScales": {
+    "severity": [
+      { "value": 10, "label": "Gefährlich (ohne Warnung)", "description": "Sehr hoher Schweregrad. Kann die Sicherheit des Fahrzeug/Teils beeinflussen. Versagen tritt ohne Vorwarnung auf." },
+      { "value": 9, "label": "Gefährlich (mit Warnung)", "description": "Sehr hoher Schweregrad. Kann die Sicherheit des Fahrzeug/Teils beeinflussen. Versagen tritt mit Vorwarnung auf." },
+      { "value": 8, "label": "Sehr hoch", "description": "Fahrzeug/Teil ist nicht betriebsfähig, Verlust der Grundfunktion." },
+      { "value": 7, "label": "Hoch", "description": "Fahrzeug/Teil betriebsfähig, reduzierte Leistung. Kunde sehr unzufrieden." },
+      { "value": 6, "label": "Mittel", "description": "Fahrzeug/Teil betriebsfähig, Komfort/Komfortfunktionen teilweise ausgefallen. Kunde unzufrieden." },
+      { "value": 5, "label": "Mäßig", "description": "Fahrzeug/Teil betriebsfähig, Komfort/Komfortfunktionen teilweise ausgefallen. Kunde leicht unzufrieden." },
+      { "value": 4, "label": "Gering", "description": "Geringe Beeinträchtigung der Ausstattung, Finish oder Geräusche. Fehler wird von den meisten Kunden bemerkt." },
+      { "value": 3, "label": "Sehr gering", "description": "Geringe Beeinträchtigung der Ausstattung, Finish oder Geräusche. Fehler wird von durchschnittlichen Kunden bemerkt." },
+      { "value": 2, "label": "Unwesentlich", "description": "Geringe Beeinträchtigung der Ausstattung, Finish oder Geräusche. Fehler wird von kritischen Kunden bemerkt." },
+      { "value": 1, "label": "Keine", "description": "Keine spürbaren Auswirkungen." }
+    ],
+    "occurrence": [
+      { "value": 10, "label": "Sehr hoch (unvermeidlich)", "description": "Versagen ist fast unvermeidlich. > 1 in 2." },
+      { "value": 9, "label": "Sehr hoch", "description": "1 in 3 Auftretenshäufigkeit." },
+      { "value": 8, "label": "Hoch", "description": "1 in 8 Auftretenshäufigkeit." },
+      { "value": 7, "label": "Hoch", "description": "1 in 20 Auftretenshäufigkeit." },
+      { "value": 6, "label": "Mittel", "description": "1 in 80 Auftretenshäufigkeit." },
+      { "value": 5, "label": "Mittel", "description": "1 in 400 Auftretenshäufigkeit." },
+      { "value": 4, "label": "Mittel", "description": "1 in 2.000 Auftretenshäufigkeit." },
+      { "value": 3, "label": "Gering", "description": "1 in 15.000 Auftretenshäufigkeit." },
+      { "value": 2, "label": "Gering", "description": "1 in 150.000 Auftretenshäufigkeit." },
+      { "value": 1, "label": "Unwahrscheinlich", "description": "Versagen unwahrscheinlich. < 1 in 1.500.000." }
+    ],
+    "detection": [
+      { "value": 10, "label": "Unmöglich", "description": "Keine bekannte Prüfmethode verfügbar." },
+      { "value": 9, "label": "Sehr gering", "description": "Prüfmethode nur indirekt oder unzuverlässig." },
+      { "value": 8, "label": "Gering", "description": "Visuelle/manuelle Prüfung." },
+      { "value": 7, "label": "Gering", "description": "Doppelte visuelle Prüfung." },
+      { "value": 6, "label": "Mittel", "description": "Bildverarbeitungssystem oder mechanische Prüfung." },
+      { "value": 5, "label": "Mittel", "description": "Variable Messung (Stichprobe) oder Poka-Yoke nach Prozess." },
+      { "value": 4, "label": "Mittel-Hoch", "description": "Attribut-Fehlernachweis (Stichprobe) oder Poka-Yoke nach Prozess." },
+      { "value": 3, "label": "Hoch", "description": "Fehlernachweis in nachgelagerten Stationen durch Poka-Yoke." },
+      { "value": 2, "label": "Sehr hoch", "description": "Fehlernachweis an der Station durch Poka-Yoke." },
+      { "value": 1, "label": "Fast sicher", "description": "Fehlernachweis durch automatisches Poka-Yoke, Prozess stoppt automatisch bei Fehler." }
+    ]
+  },
+  "columns": [
+    {
+      "id": "processStep",
+      "label": "Prozessschritt / Funktion",
+      "type": "text",
+      "required": true,
+      "defaultValue": ""
+    },
+    {
+      "id": "processRequirement",
+      "label": "Prozessanforderung",
+      "type": "text",
+      "required": true,
+      "defaultValue": ""
+    },
+    {
+      "id": "failureMode",
+      "label": "Fehlerart (Fehler Mode)",
+      "type": "text",
+      "required": true,
+      "defaultValue": ""
+    },
+    {
+      "id": "failureEffect",
+      "label": "Fehlerfolge (Effect)",
+      "type": "text",
+      "required": true,
+      "defaultValue": ""
+    },
+    {
+      "id": "severity",
+      "label": "Bedeutung (S)",
+      "type": "rating",
+      "required": true,
+      "defaultValue": 5
+    },
+    {
+      "id": "failureCause",
+      "label": "Fehlerursache (Cause)",
+      "type": "text",
+      "required": true,
+      "defaultValue": ""
+    },
+    {
+      "id": "currentPreventionControls",
+      "label": "Aktuelle Vorbeugungsmaßnahmen",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "occurrence",
+      "label": "Auftreten (O)",
+      "type": "rating",
+      "required": true,
+      "defaultValue": 5
+    },
+    {
+      "id": "currentDetectionControls",
+      "label": "Aktuelle Entdeckungsmaßnahmen",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "detection",
+      "label": "Entdeckung (D)",
+      "type": "rating",
+      "required": true,
+      "defaultValue": 5
+    },
+    {
+      "id": "rpn",
+      "label": "RPZ (S × O × D)",
+      "type": "computed",
+      "required": false,
+      "computedFrom": ["severity", "occurrence", "detection"]
+    },
+    {
+      "id": "responsiblePerson",
+      "label": "Verantwortliche Person",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "targetCompletionDate",
+      "label": "Zieltermin",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "actions",
+      "label": "Empfohlene Maßnahmen",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "actionsTaken",
+      "label": "Ergriffene Maßnahmen",
+      "type": "text",
+      "required": false,
+      "defaultValue": ""
+    },
+    {
+      "id": "severityAfter",
+      "label": "Bedeutung nach Maßnahme (S*)",
+      "type": "rating",
+      "required": false,
+      "defaultValue": null
+    },
+    {
+      "id": "occurrenceAfter",
+      "label": "Auftreten nach Maßnahme (O*)",
+      "type": "rating",
+      "required": false,
+      "defaultValue": null
+    },
+    {
+      "id": "detectionAfter",
+      "label": "Entdeckung nach Maßnahme (D*)",
+      "type": "rating",
+      "required": false,
+      "defaultValue": null
+    },
+    {
+      "id": "rpnAfter",
+      "label": "RPZ nach Maßnahme (S* × O* × D*)",
+      "type": "computed",
+      "required": false,
+      "computedFrom": ["severityAfter", "occurrenceAfter", "detectionAfter"]
+    }
+  ],
+  "rows": [
+    {
+      "processStep": "Beispiel: Schweißen Karosserie",
+      "processRequirement": "Schweißnahtlänge 50mm ± 2mm",
+      "failureMode": "Schweißnaht zu kurz",
+      "failureEffect": "Unzureichende Verbindungsfestigkeit",
+      "severity": 8,
+      "failureCause": "Fehlerhafte Roboterprogrammierung",
+      "currentPreventionControls": "Jährliche Programmüberprüfung",
+      "occurrence": 3,
+      "currentDetectionControls": "100% Nahtlängenmessung",
+      "detection": 2,
+      "rpn": null,
+      "responsiblePerson": "",
+      "targetCompletionDate": "",
+      "actions": "",
+      "actionsTaken": "",
+      "severityAfter": null,
+      "occurrenceAfter": null,
+      "detectionAfter": null,
+      "rpnAfter": null
+    }
+  ]
+}

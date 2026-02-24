@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "description": "FMEA Workspace Templates Index",
+  "templates": [
+    {
+      "id": "process-fmea-aiag-vda",
+      "name": "Prozess-FMEA (AIAG-VDA)",
+      "type": "process-fmea",
+      "file": "process-fmea.template.json",
+      "description": "Prozess-FMEA nach AIAG-VDA-Standard 2019 für Fertigungs- und Montageprozesse.",
+      "tags": ["automotive", "process", "AIAG", "VDA", "manufacturing"]
+    },
+    {
+      "id": "design-fmea-aiag-vda",
+      "name": "Design-FMEA (AIAG-VDA)",
+      "type": "design-fmea",
+      "file": "design-fmea.template.json",
+      "description": "Design-FMEA nach AIAG-VDA-Standard 2019 für Produktdesigns und Konstruktionsmerkmale.",
+      "tags": ["automotive", "design", "AIAG", "VDA", "product"]
+    },
+    {
+      "id": "software-fmea-iec60812",
+      "name": "Software-FMEA (IEC 60812)",
+      "type": "software-fmea",
+      "file": "software-fmea.template.json",
+      "description": "Software-FMEA nach IEC 60812:2018 für Softwaremodule und -komponenten.",
+      "tags": ["software", "embedded", "IEC60812", "safety"]
+    }
+  ]
+}
